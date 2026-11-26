@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Business Suite GTM Plan</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #172026; --muted: #5b6770; --line: #dfe3e8;
+    --brand: #128c7e; --brand-soft: #e3f4f1; --blue: #2f6fdb; --blue-soft: #e6eefc;
+    --amber: #b7791f; --amber-soft: #fdf3dc; --violet: #6b4fd8; --violet-soft: #eeeafc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1417; --card: #172026; --ink: #e8edf0; --muted: #9aa7b0; --line: #2a363e;
+      --brand: #3ecfbb; --brand-soft: #12302c; --blue: #7ea8f5; --blue-soft: #1a2a45;
+      --amber: #f0b955; --amber-soft: #3a2f16; --violet: #a897f2; --violet-soft: #2a2447;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
+  header { padding: 40px 0 8px; }
+  .kicker { color: var(--brand); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 6px 0 10px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 760px; margin: 0; }
+  h2 { font-size: 24px; margin: 48px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+
+  /* quick facts */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 26px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .fact b { display: block; font-size: 22px; color: var(--brand); }
+  .fact span { color: var(--muted); font-size: 14px; }
+
+  /* flowchart */
+  .lane { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px 8px; margin-bottom: 14px; }
+  .lane-title { font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px; }
+  .lane.cust .lane-title { color: var(--brand); }
+  .lane.mkt .lane-title { color: var(--violet); }
+  .lane.team .lane-title { color: var(--blue); }
+  .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0; }
+  .node {
+    position: relative; flex: 1 1 140px; min-width: 130px; max-width: 200px;
+    border-radius: 12px; padding: 10px 12px; margin: 0 22px 14px 0; border: 1.5px solid;
+  }
+  .node .d { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
+  .node .t { font-weight: 650; line-height: 1.3; margin-top: 2px; }
+  .node:not(:last-child)::after {
+    content: "\2192"; position: absolute; right: -19px; top: 50%; transform: translateY(-50%);
+    font-size: 18px; color: var(--muted);
+  }
+  .cust .node { background: var(--brand-soft); border-color: var(--brand); }
+  .mkt  .node { background: var(--violet-soft); border-color: var(--violet); }
+  .team .node { background: var(--blue-soft); border-color: var(--blue); }
+  .cust .node .d { color: var(--brand); }
+  .mkt  .node .d { color: var(--violet); }
+  .team .node .d { color: var(--blue); }
+  .node.end { border-style: dashed; }
+  @media (max-width: 640px) {
+    .flow { flex-direction: column; }
+    .node { max-width: none; margin: 0 0 22px 0; }
+    .node:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%); }
+  }
+
+  /* steps */
+  .steps { display: grid; gap: 12px; }
+  .step { display: grid; grid-template-columns: 112px 1fr; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .when { font-weight: 700; color: var(--brand); line-height: 1.25; }
+  .when small { display: block; color: var(--muted); font-weight: 500; font-size: 13px; margin-top: 2px; }
+  .step h3 { margin: 0 0 4px; font-size: 18px; }
+  .step p { margin: 0 0 8px; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--ink); }
+  .chip b { color: var(--brand); }
+  .chip.done { background: var(--amber-soft); }
+  .chip.done b { color: var(--amber); }
+  @media (max-width: 640px) { .step { grid-template-columns: 1fr; gap: 6px; } }
+
+  /* tables */
+  .tbl { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--brand-soft); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { white-space: nowrap; font-weight: 650; }
+  @media (max-width: 640px) {
+    th, td { padding: 9px 10px; font-size: 14px; }
+    td:first-child { white-space: normal; }
+  }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+  .tip { border-left: 4px solid var(--amber); background: var(--amber-soft); border-radius: 10px; padding: 12px 16px; margin-top: 14px; }
+  .tip b { color: var(--amber); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media print { body { background: #fff; } .step, .card, .lane, .fact, .tbl { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Go-to-market plan</div>
+  <h1>WhatsApp Business Suite: launch plan</h1>
+  <p class="lead">Demo on Friday 27 November, customer trials from Monday 30 November, and a coming-soon marketing push that starts the same week, so customers know about us before the December sales.</p>
+  <div class="facts">
+    <div class="fact"><b>27 Nov</b><span>Demo session</span></div>
+    <div class="fact"><b>30 Nov</b><span>Trials and marketing begin</span></div>
+    <div class="fact"><b>7 days</b><span>Trial per customer, from their own start date</span></div>
+    <div class="fact"><b>4 Dec</b><span>First customer campaigns go out</span></div>
+  </div>
+</header>
+
+<h2>The plan at a glance</h2>
+<p class="sub">Three things run side by side: the customer journey, marketing, and a team that is always on hand.</p>
+
+<div class="lane cust">
+  <div class="lane-title">Customer journey</div>
+  <ol class="flow">
+    <li class="node"><div class="d">Fri 27 Nov</div><div class="t">Demo session</div></li>
+    <li class="node"><div class="d">Mon 30 Nov</div><div class="t">Trial starts</div></li>
+    <li class="node"><div class="d">Tue 1 Dec</div><div class="t">Customer confirms, pricing and credits</div></li>
+    <li class="node"><div class="d">Wed 2 Dec</div><div class="t">First campaign created, templates sent for approval</div></li>
+    <li class="node"><div class="d">Wed to Thu</div><div class="t">Templates approved (about 48 hours)</div></li>
+    <li class="node"><div class="d">Fri 4 Dec</div><div class="t">First campaigns go live</div></li>
+    <li class="node end"><div class="d">After the sales</div><div class="t">Trial review and close</div></li>
+  </ol>
+</div>
+
+<div class="lane mkt">
+  <div class="lane-title">Marketing</div>
+  <ol class="flow">
+    <li class="node"><div class="d">By Tue 1 Dec</div><div class="t">Website (CMS) updated</div></li>
+    <li class="node"><div class="d">From Mon 30 Nov</div><div class="t">"Coming soon" marketing starts</div></li>
+    <li class="node"><div class="d">December</div><div class="t">Public campaigns for the sales season</div></li>
+    <li class="node end"><div class="d">9 Dec, 21 Dec, 28 Dec</div><div class="t">12.12, Christmas and New Year pushes</div></li>
+  </ol>
+</div>
+
+<div class="lane team">
+  <div class="lane-title">Team on hand during every trial</div>
+  <ol class="flow">
+    <li class="node"><div class="d">Every day</div><div class="t">Daily follow-up with each customer</div></li>
+    <li class="node"><div class="d">Always</div><div class="t">Implementation engineer in contact</div></li>
+    <li class="node"><div class="d">Always</div><div class="t">Developer, PM and support on standby</div></li>
+  </ol>
+</div>
+
+<h2>Step by step</h2>
+<p class="sub">Each step has a date, an owner, and a clear sign that it is finished.</p>
+
+<div class="steps">
+  <div class="step">
+    <div class="when">Fri 27 Nov<small>Tomorrow</small></div>
+    <div>
+      <h3>1. Demo session</h3>
+      <p>We walk the customers through WhatsApp Business Suite: sending campaigns, managing conversations and how credits work.</p>
+      <div class="meta"><span class="chip"><b>Owner:</b> Product team </span><span class="chip done"><b>Done when:</b> customers agree to start their trial</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="when">Mon 30 Nov<small>Trial day 1</small></div>
+    <div>
+      <h3>2. Trials begin</h3>
+      <p>We reach out to each customer and set them up. Their 14-day trial counts from their own start date. Each customer gets an implementation engineer who stays in touch throughout.</p>
+      <div class="meta"><span class="chip"><b>Owner:</b> Implementation engineer</span><span class="chip done"><b>Done when:</b> the customer is set up and knows who their engineer is</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="when">Tue 1 Dec<small>Trial day 2</small></div>
+    <div>
+      <h3>3. Customer confirms, pricing and credits</h3>
+      <p>The customer acknowledges the trial. The implementation engineer shares the latest pricing and packages. Every campaign needs credits, so the customer picks up some credits before they begin.</p>
+      <div class="meta"><span class="chip"><b>Owner:</b>  Implementation engineer</span><span class="chip done"><b>Done when:</b> the customer has confirmed and has credits ready</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="when">Wed 2 Dec<small>Trial day 3</small></div>
+    <div>
+      <h3>4. First campaign created</h3>
+      <p>The customer creates their first campaign with our engineer's help. Message templates are sent for approval, which takes about 48 hours.</p>
+      <div class="meta"><span class="chip"><b>Owner:</b> Implementation engineer</span><span class="chip done"><b>Done when:</b> templates are submitted</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="when">Wed 2 to Thu 3 Dec<small>About 48 hours</small></div>
+    <div>
+      <h3>5. Templates approved</h3>
+      <p>While we wait, the engineer checks in every day and gets the audience and credits ready, so the campaign can go out the moment approval lands.</p>
+      <div class="meta"><span class="chip"><b>Owner:</b> Implementation engineer</span><span class="chip done"><b>Done when:</b> templates are approved</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="when">Fri 4 Dec<small>Trial day 5</small></div>
+    <div>
+      <h3>6. First campaigns go live</h3>
+      <p>Customers send their first real campaign. Our engineer is with them for the send and checks the results and credits straight afterwards.</p>
+      <div class="meta"><span class="chip"><b>Owner:</b> Implementation engineer, Customer support</span><span class="chip done"><b>Done when:</b> the first campaign is delivered and the customer is happy with it</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="when">Every trial day<small>Daily</small></div>
+    <div>
+      <h3>7. Daily follow-up</h3>
+      <p>A short check-in with every customer, every day of the trial. Feedback goes straight into the shared customer feedback sheet.</p>
+      <div class="meta"><span class="chip"><b>Owner:</b> Implementation engineer</span><span class="chip done"><b>Done when:</b> that day's check-in is logged in the feedback sheet</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="when">After the sales<small>Wrap-up</small></div>
+    <div>
+      <h3>8. Trial review and close</h3>
+      <p>Once each customer's sales campaign has run, we review how it went, collect their feedback, and close the trial with the right package for them.</p>
+      <div class="meta"><span class="chip"><b>Owner:</b> PM, Implementation engineer</span><span class="chip done"><b>Done when:</b> every customer has a package and their feedback is recorded</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>A typical trial week</h2>
+<p class="sub">Shown for a customer who starts on Monday 30 November. Every customer's own 7 days start on their start date.</p>
+<div class="tbl"><table>
+  <tr><th>Day</th><th>What happens</th></tr>
+  <tr><td>Mon 30 Nov, day 1</td><td>Welcome call, setup, introduction to the implementation engineer</td></tr>
+  <tr><td>Tue 1 Dec, day 2</td><td>Customer confirms. Pricing and packages shared, credits arranged</td></tr>
+  <tr><td>Wed 2 Dec, day 3</td><td>First campaign created, templates sent for approval</td></tr>
+  <tr><td>Thu 3 Dec, day 4</td><td>Approval check-in, audience and credits made ready</td></tr>
+  <tr><td>Fri 4 Dec, day 5</td><td>First campaign goes live</td></tr>
+  <tr><td>Sat 5 Dec, day 6</td><td>Results review, tips for the next campaign</td></tr>
+  <tr><td>Sun 6 Dec, day 7</td><td>Feedback conversation and next steps</td></tr>
+</table></div>
+
+<h2>Marketing</h2>
+<p class="sub">Customers should hear about WhatsApp Business Suite before the December sales, not during them.</p>
+<div class="tbl"><table>
+  <tr><th>When</th><th>What</th><th>Owner</th></tr>
+  <tr><td>By Tue 1 Dec</td><td>Update the website (CMS) with WhatsApp Business Suite</td><td>Marketing</td></tr>
+  <tr><td>From Mon 30 Nov</td><td>"Coming soon" marketing begins</td><td>Marketing</td></tr>
+  <tr><td>First week of Dec onwards</td><td>Public campaigns, built around what customers are already planning for the sales</td><td>Marketing</td></tr>
+  <tr><td>Ready by 9 Dec</td><td>12.12 sale</td><td>Marketing</td></tr>
+  <tr><td>Ready by 21 Dec</td><td>Christmas</td><td>Marketing</td></tr>
+  <tr><td>Ready by 28 Dec</td><td>New Year</td><td>Marketing</td></tr>
+</table></div>
+
+<h2>Looking after our customers</h2>
+<p class="sub">Credits are real money to our customers, so during every trial someone from the team is always reachable.</p>
+<div class="two">
+  <div class="card">
+    <h3>Always available during trials</h3>
+    <ul>
+      <li><b>Implementation engineer:</b> the customer's main contact, every day</li>
+      <li><b>Customer support specialist:</b> quick answers and issue handling</li>
+      <li><b>Developer:</b> on standby for anything technical</li>
+      <li><b>PM:</b> keeps the plan on track and removes blockers</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>How we protect customers' credits</h3>
+    <ul>
+      <li>Product access is free during the trial. Sending messages uses prepaid credits.</li>
+      <li>Our engineer is present for each customer's first send</li>
+      <li>Credit balance is checked before and after every campaign</li>
+      <li>Customers can reach us at any time during the trial</li>
+    </ul>
+  </div>
+</div>
+<div class="tip"><b>Tip:</b> Start the first campaign with a small group of contacts. It is a quick way to see the results and the credit use, and then the customer can send to everyone with confidence.</div>
+
+<h2>Who does what</h2>
+<div class="tbl"><table>
+  <tr><th>Role</th><th>Responsible for</th></tr>
+  <tr><td>Product team</td><td>Demo session</td></tr>
+  <tr><td>Implementation engineer</td><td>Trial setup, pricing and credits, campaigns, daily follow-ups</td></tr>
+  <tr><td>Marketing</td><td>Website update, coming-soon marketing, public campaigns</td></tr>
+  <tr><td>Customer support specialist</td><td>Customer questions throughout the trial</td></tr>
+  <tr><td>Developer</td><td>Technical standby during trials</td></tr>
+  <tr><td>PM</td><td>Overall plan, timelines and trial wrap-up</td></tr>
+  <tr><td>Sales</td><td> Pricing and Packages </td></tr>
+  <tr><td>CEO and CTO</td><td> Responsible for the whole GTM plan </td></tr>
+</table></div>
+
+<footer>
+  Customer feedback is recorded in a separate shared feedback sheet, so the plan stays simple and the feedback stays easy to share.
+</footer>
+
+</div>
+</body>
+</html>
